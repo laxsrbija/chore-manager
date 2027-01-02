@@ -1,4 +1,4 @@
-package net.lazars.chores.adapter.sqlite.mapper;
+package net.lazars.chores.adapter.sqlite.service;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -9,7 +9,6 @@ import net.lazars.chores.adapter.sqlite.entity.CategoryEntity;
 import net.lazars.chores.adapter.sqlite.entity.CompletionHistoryItemEntity;
 import net.lazars.chores.adapter.sqlite.entity.DatePeriodEntity;
 import net.lazars.chores.adapter.sqlite.entity.DeferInfoEntity;
-import net.lazars.chores.adapter.sqlite.entity.HouseholdEntity;
 import net.lazars.chores.adapter.sqlite.entity.ItemEntity;
 import net.lazars.chores.adapter.sqlite.entity.RecurrenceType;
 import net.lazars.chores.adapter.sqlite.entity.TaskEntity;
@@ -22,7 +21,6 @@ import net.lazars.chores.core.helper.OccurrenceHelper;
 import net.lazars.chores.core.model.Category;
 import net.lazars.chores.core.model.CompletionHistoryItem;
 import net.lazars.chores.core.model.DeferInfo;
-import net.lazars.chores.core.model.Household;
 import net.lazars.chores.core.model.Item;
 import net.lazars.chores.core.model.OccurrenceInfo;
 import net.lazars.chores.core.model.ReminderInfo;
@@ -42,14 +40,6 @@ public class EntityMapper {
   private final CategoryJpaRepository categoryRepository;
   private final ItemJpaRepository itemRepository;
   private final UserJpaRepository userRepository;
-
-  public HouseholdEntity toHouseholdEntity(final Household household) {
-    return HouseholdEntity.builder().id(household.getId()).name(household.getName()).build();
-  }
-
-  public Household toHousehold(final HouseholdEntity entity) {
-    return Household.builder().id(entity.getId()).name(entity.getName()).build();
-  }
 
   public CategoryEntity toCategoryEntity(final Category category) {
     return CategoryEntity.builder()

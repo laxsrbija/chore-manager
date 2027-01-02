@@ -4,7 +4,6 @@ import java.util.Collection;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import net.lazars.chores.adapter.sqlite.entity.TaskEntity;
-import net.lazars.chores.adapter.sqlite.mapper.EntityMapper;
 import net.lazars.chores.adapter.sqlite.repository.TaskJpaRepository;
 import net.lazars.chores.core.helper.FocusHelper;
 import net.lazars.chores.core.model.Task;

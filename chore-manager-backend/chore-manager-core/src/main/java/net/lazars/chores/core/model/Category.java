@@ -1,16 +1,9 @@
 package net.lazars.chores.core.model;
 
 import java.util.UUID;
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
 
-@Data
 @Builder
-@AllArgsConstructor
-public class Category {
+public record Category(UUID id, String name, UUID householdId) {
 
-  private UUID id;
-  private String name;
-  private UUID householdId;
 }

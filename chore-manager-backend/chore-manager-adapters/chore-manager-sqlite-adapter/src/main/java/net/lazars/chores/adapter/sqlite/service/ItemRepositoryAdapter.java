@@ -3,7 +3,6 @@ package net.lazars.chores.adapter.sqlite.service;
 import java.util.Collection;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
-import net.lazars.chores.adapter.sqlite.mapper.EntityMapper;
 import net.lazars.chores.adapter.sqlite.repository.ItemJpaRepository;
 import net.lazars.chores.core.model.Item;
 import net.lazars.chores.core.port.ItemRepository;
