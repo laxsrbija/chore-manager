@@ -39,9 +39,9 @@ public class ChanifyServiceImpl implements NotificationSender {
   }
 
   private void sendNotification(final User user, final String title) {
-    final String chanifyToken = user.getChanifyToken();
+    final String chanifyToken = user.chanifyToken();
     if (chanifyToken == null) {
-      log.warn("User '{}' has no Chanify token", user.getId());
+      log.warn("User '{}' has no Chanify token", user.id());
       return;
     }
 

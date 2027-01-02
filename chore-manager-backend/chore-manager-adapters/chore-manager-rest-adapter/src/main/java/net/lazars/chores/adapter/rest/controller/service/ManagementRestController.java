@@ -27,6 +27,7 @@ import net.lazars.chores.core.port.in.HouseholdService;
 import net.lazars.chores.core.port.in.ItemService;
 import net.lazars.chores.core.port.in.TaskService;
 import net.lazars.chores.core.port.in.UserService;
+import net.lazars.chores.core.service.NotificationService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.format.annotation.DateTimeFormat.ISO;
 import org.springframework.http.HttpStatus;
@@ -57,6 +58,7 @@ public class ManagementRestController {
   private final UserService userService;
   private final ItemService itemService;
   private final TaskService taskService;
+  private final NotificationService notificationService;
 
   @GetMapping("households")
   public List<HouseholdDto> getHouseholds(final Authentication authentication) {
@@ -191,7 +193,11 @@ public class ManagementRestController {
       @DateTimeFormat(iso = ISO.DATE) @RequestParam(required = false) final LocalDate dateCompleted,
       final Authentication authentication) {
     final String user = userId == null ? authService.getCurrentUserId(authentication) : userId;
-    return DtoMapper.INSTANCE.toTaskDto(taskService.markComplete(taskId, user, dateCompleted));
+
+    final var task = taskService.markComplete(taskId, user, dateCompleted);
+    new Thread(() -> notificationService.sendTaskCompleteNotification(task, user))
+            .start();
+    return DtoMapper.INSTANCE.toTaskDto(task);
   }
 
   @PatchMapping("tasks/defer/{taskId}")
@@ -210,7 +216,7 @@ public class ManagementRestController {
     final List<UserDto> visibleUsers =
         userService.getAll().stream()
             .filter(otherUser ->
-                otherUser.getHouseholds().stream()
+                otherUser.households().stream()
                     .anyMatch(household -> isUserInHousehold(user, household)))
             .map(mapper::toUserDto)
             .toList();

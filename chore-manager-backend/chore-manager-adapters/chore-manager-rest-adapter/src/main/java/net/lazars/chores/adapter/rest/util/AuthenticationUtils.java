@@ -21,6 +21,6 @@ public class AuthenticationUtils {
   }
 
   public static boolean isUserInHousehold(final User user, final Household household) {
-    return user.getHouseholds().stream().map(Household::getId).toList().contains(household.getId());
+    return user.households().stream().map(Household::getId).toList().contains(household.getId());
   }
 }

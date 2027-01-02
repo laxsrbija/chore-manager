@@ -25,35 +25,32 @@ public class CategoryRepositoryAdapter implements CategoryRepository {
 
   @Override
   public Optional<Category> find(final UUID id) {
-    return repository.findById(id.toString()).map(this::toCategory);
+    return repository.findById(id).map(this::toCategory);
   }
 
   @Override
   public List<Category> find(final Collection<UUID> ids) {
-    return repository.findAllById(ids.stream().map(UUID::toString).toList()).stream()
-        .map(this::toCategory).toList();
+    return repository.findAllById(ids).stream().map(this::toCategory).toList();
   }
 
   @Override
   public Category insert(final CategoryRequest request) {
     final var household = entityManager.getReference(HouseholdEntity.class, request.householdId());
 
-    final var savedEntity = repository.save(CategoryEntity.builder()
-        .name(request.name())
-        .household(household)
-        .build());
+    final var savedEntity =
+        repository.save(CategoryEntity.builder().name(request.name()).household(household).build());
 
     return toCategory(savedEntity);
   }
 
   @Override
   public Optional<Category> update(final UUID id, final CategoryRequest request) {
-    final var existingCategory = repository.findById(id.toString());
+    final var existingCategory = repository.findById(id);
 
     if (existingCategory.isPresent()) {
       final var entity = existingCategory.get();
-      final var household = entityManager.getReference(HouseholdEntity.class,
-          request.householdId());
+      final var household =
+          entityManager.getReference(HouseholdEntity.class, request.householdId());
 
       entity.setName(request.name());
       entity.setHousehold(household);
@@ -66,7 +63,7 @@ public class CategoryRepositoryAdapter implements CategoryRepository {
 
   @Override
   public void delete(final UUID id) {
-    repository.deleteById(id.toString());
+    repository.deleteById(id);
   }
 
   private Category toCategory(final CategoryEntity entity) {

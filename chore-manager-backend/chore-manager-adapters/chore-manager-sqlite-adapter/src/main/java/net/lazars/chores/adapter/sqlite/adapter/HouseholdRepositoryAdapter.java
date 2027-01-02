@@ -22,26 +22,23 @@ public class HouseholdRepositoryAdapter implements HouseholdRepository {
 
   @Override
   public Optional<Household> find(final UUID id) {
-    return repository.findById(id.toString()).map(this::toHousehold);
+    return repository.findById(id).map(this::toHousehold);
   }
 
   @Override
   public List<Household> find(final Collection<UUID> ids) {
-    return repository.findAllById(ids.stream().map(UUID::toString).toList()).stream()
-        .map(this::toHousehold).toList();
+    return repository.findAllById(ids).stream().map(this::toHousehold).toList();
   }
 
   @Override
   public Household insert(final HouseholdRequest request) {
-    final var savedEntity = repository.save(HouseholdEntity.builder()
-        .name(request.name())
-        .build());
+    final var savedEntity = repository.save(HouseholdEntity.builder().name(request.name()).build());
     return toHousehold(savedEntity);
   }
 
   @Override
   public Optional<Household> update(final UUID id, final HouseholdRequest request) {
-    final var existingHousehold = repository.findById(id.toString());
+    final var existingHousehold = repository.findById(id);
 
     if (existingHousehold.isPresent()) {
       final var entity = existingHousehold.get();
@@ -54,13 +51,10 @@ public class HouseholdRepositoryAdapter implements HouseholdRepository {
 
   @Override
   public void delete(final UUID id) {
-    repository.deleteById(id.toString());
+    repository.deleteById(id);
   }
 
   private Household toHousehold(final HouseholdEntity entity) {
-    return Household.builder()
-        .id(entity.getId())
-        .name(entity.getName())
-        .build();
+    return Household.builder().id(entity.getId()).name(entity.getName()).build();
   }
 }

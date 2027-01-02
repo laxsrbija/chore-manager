@@ -24,10 +24,10 @@ public class UserAuthenticationService implements UserDetailsService {
         .findByEmail(username)
         .map(user ->
             User.builder()
-                .username(user.getEmail())
-                .password(user.getEncodedPassword())
+                .username(user.email())
+                .password(user.encodedPassword())
                 .authorities(
-                    user.getPermissions().stream()
+                    user.permissions().stream()
                         .map(permission -> new SimpleGrantedAuthority(permission.name()))
                         .toList())
                 .build())

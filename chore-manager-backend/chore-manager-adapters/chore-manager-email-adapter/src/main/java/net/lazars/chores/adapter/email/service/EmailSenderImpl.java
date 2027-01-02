@@ -31,7 +31,7 @@ public class EmailSenderImpl implements NotificationSender {
   @Override
   public void sendTaskReminder(final User user, final Task task, final String title) {
     final String text = emailTemplateService.parseTaskReminderEmailTemplate(task, user);
-    sendEmail(title, text, user.getEmail());
+    sendEmail(title, text, user.email());
   }
 
   @Override
@@ -39,7 +39,7 @@ public class EmailSenderImpl implements NotificationSender {
       final User user, final Task task, final User otherUser, final String title) {
     final String text =
         emailTemplateService.parseTaskCompleteByDifferentUserEmailTemplate(task, otherUser, user);
-    sendEmail(title, text, user.getEmail());
+    sendEmail(title, text, user.email());
   }
 
   private void sendEmail(final String subject, final String content, final String recipient) {

@@ -15,17 +15,17 @@ import net.lazars.chores.core.util.Commons;
 public class OccurrenceHelper {
 
   public static LocalDate getNextOccurrence(final Task task) {
-    if (task.getDefer() != null && task.getDefer().getDeferDate() != null) {
+    if (task.defer() != null && task.defer().getDeferDate() != null) {
       // The task has been deferred, so the next occurrence is the defer date
-      return task.getDefer().getDeferDate();
+      return task.defer().getDeferDate();
     }
 
     final LocalDate latestCompletion =
-        task.getHistory() != null && !task.getHistory().isEmpty()
-            ? task.getHistory().getLast().getDateCompleted()
+        task.history() != null && !task.history().isEmpty()
+            ? task.history().getLast().getDateCompleted()
             : null;
 
-    final Recurrence recurrence = task.getRecurrence();
+    final Recurrence recurrence = task.recurrence();
     if (recurrence instanceof DynamicRecurrence dynamicRecurrence) {
       return getNextOccurrence(latestCompletion, dynamicRecurrence);
     } else {

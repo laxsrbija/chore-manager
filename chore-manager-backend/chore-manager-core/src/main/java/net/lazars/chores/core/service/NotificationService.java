@@ -10,24 +10,23 @@ import net.lazars.chores.core.model.User;
 import net.lazars.chores.core.port.in.NotificationService;
 import net.lazars.chores.core.port.NotificationSender;
 
-public class NotificationServiceImpl implements NotificationService {
+public class NotificationService {
 
   private final Map<NotificationChannel, NotificationSender> notificationSenders;
 
-  public NotificationServiceImpl(final List<NotificationSender> notificationSenders) {
+  public NotificationService(final List<NotificationSender> notificationSenders) {
     this.notificationSenders =
         notificationSenders.stream()
             .collect(Collectors.toMap(NotificationSender::getChannel, Function.identity()));
   }
 
-  @Override
   public void sendTaskReminder(final Task task) {
     final String title =
         "\uD83D\uDCC5 " + task.getName() + " - " + task.getOccurrence().getNextOccurrence();
 
     final List<User> usersToNotify = task.getReminder().getUsersToNotify();
     for (final User user : usersToNotify) {
-      final List<NotificationChannel> notificationChannels = user.getNotificationChannels();
+      final List<NotificationChannel> notificationChannels = user.notificationChannels();
       for (final NotificationChannel notificationChannel : notificationChannels) {
         final NotificationSender notificationSender = notificationSenders.get(notificationChannel);
         notificationSender.sendTaskReminder(user, task, title);
@@ -35,16 +34,15 @@ public class NotificationServiceImpl implements NotificationService {
     }
   }
 
-  @Override
-  public void sendTaskCompleteByDifferentUserNotification(final Task task, final User otherUser) {
-    final String title = "✅ " + task.getName() + " completed by " + otherUser.getName();
+  public void sendTaskCompleteNotification(final Task task, final User otherUser) {
+    final String title = "✅ " + task.getName() + " completed by " + otherUser.name();
     final List<User> usersToNotify =
         task.getReminder().getUsersToNotify().stream()
-            .filter(userToNotify -> !userToNotify.getId().equals(otherUser.getId()))
+            .filter(userToNotify -> !userToNotify.id().equals(otherUser.id()))
             .toList();
 
     for (final User user : usersToNotify) {
-      final List<NotificationChannel> notificationChannels = user.getNotificationChannels();
+      final List<NotificationChannel> notificationChannels = user.notificationChannels();
       for (final NotificationChannel notificationChannel : notificationChannels) {
         final NotificationSender notificationSender = notificationSenders.get(notificationChannel);
         notificationSender.sendTaskCompleteByDifferentUserNotification(

@@ -65,7 +65,7 @@ public class OverviewService {
   }
 
   private boolean taskBelongsToUser(final Task task, final User user) {
-    return user.getHouseholds().stream()
+    return user.households().stream()
         .map(Household::getId)
         .toList()
         .contains(task.getItem().getCategory().getHousehold().getId());

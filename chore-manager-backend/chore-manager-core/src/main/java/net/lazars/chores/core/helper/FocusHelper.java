@@ -9,8 +9,8 @@ public class FocusHelper {
 
   public static boolean isInFocus(final Task task) {
     final int daysBeforeReminder =
-        task.getReminder().getReminderDate().getDateUnit().getDaysPerUnit()
-            * task.getReminder().getReminderDate().getFrequency();
-    return task.getOccurrence().getDaysUntilNextOccurrence() - daysBeforeReminder <= 0;
+        task.reminder().getReminderDate().getDateUnit().getDaysPerUnit()
+            * task.reminder().getReminderDate().getFrequency();
+    return task.occurrence().getDaysUntilNextOccurrence() - daysBeforeReminder <= 0;
   }
 }

@@ -1,35 +1,25 @@
 package net.lazars.chores.core.model;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
-import lombok.NoArgsConstructor;
-import lombok.experimental.SuperBuilder;
 
-@Data
 @Builder
-@AllArgsConstructor
-@NoArgsConstructor
-public class User {
+public record User(
+    UUID id,
+    String name,
+    String email,
+    String encodedPassword,
+    String image,
+    List<Permission> permissions,
+    List<Household> households,
+    String chanifyToken,
+    List<NotificationChannel> notificationChannels) {
 
-  private UUID id;
-  private String name;
-
-  private String email;
-
-  private String encodedPassword;
-
-  private String image;
-
-  @Builder.Default private List<Permission> permissions = new ArrayList<>();
-
-  @Builder.Default private List<Household> households = new ArrayList<>();
-
-  private String chanifyToken;
-
-  @Builder.Default private List<NotificationChannel> notificationChannels = new ArrayList<>();
+  public User {
+    permissions = permissions == null ? List.of() : List.copyOf(permissions);
+    households = households == null ? List.of() : List.copyOf(households);
+    notificationChannels =
+        notificationChannels == null ? List.of() : List.copyOf(notificationChannels);
+  }
 }

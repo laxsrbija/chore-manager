@@ -4,6 +4,4 @@ import java.util.UUID;
 import lombok.Builder;
 
 @Builder
-public record Category(UUID id, String name, UUID householdId) {
-
-}
+public record Category(UUID id, String name, UUID householdId) {}
